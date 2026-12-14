@@ -1,0 +1,3 @@
+# Dependência opcional para resolução simbólica avançada de polinômios
+# O PyToolkit Studio funciona normalmente sem instalar pacotes externos.
+sympy>=1.12

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyToolkit Studio — Utilitários em Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">PyToolkit</span>
+          <span class="brand-sub">Studio v2.0</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Ferramentas">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Visão Geral</span>
+        </button>
+
+        <div class="nav-group-label">Matemática &amp; Lógica</div>
+        <button class="nav-item" data-view="calculator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/></svg>
+          <span>Calculadora Científica</span>
+        </button>
+        <button class="nav-item" data-view="polynomial">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19c3-12 6-14 9-14s6 2 9 14"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          <span>Polinômios &amp; Complexos</span>
+        </button>
+        <button class="nav-item" data-view="converter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+          <span>Conversor de Unidades</span>
+        </button>
+
+        <div class="nav-group-label">Geradores &amp; Sorteio</div>
+        <button class="nav-item" data-view="password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Gerador de Senhas</span>
+        </button>
+        <button class="nav-item" data-view="colors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span>Paletas &amp; Cores</span>
+        </button>
+        <button class="nav-item" data-view="random">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+          <span>Números Aleatórios</span>
+        </button>
+        <button class="nav-item" data-view="shuffler">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span>Embaralhar &amp; Equipes</span>
+        </button>
+
+        <div class="nav-group-label">Produtividade</div>
+        <button class="nav-item" data-view="text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Analisador de Texto</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-badge" id="engineBadge" title="Status da conexão com o backend Python">
+          <span class="status-dot"></span>
+          <span id="engineText">Verificando...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="globalSearch" placeholder="Buscar ferramenta (ex: senha, cor, equação)..." autocomplete="off" />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="themeToggle" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- VIEW: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero-banner">
+            <div class="hero-text">
+              <span class="pill-badge">Netroxx / Python • Suite v2.0</span>
+              <h1>Seus utilitários Python, reunidos em um só estúdio.</h1>
+              <p>Todos os scripts clássicos do repositório evoluídos com novas funcionalidades, visualizações interativas e execução instantânea.</p>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-chip">
+                <strong id="statToolsCount">8</strong>
+                <span>Ferramentas</span>
+              </div>
+              <div class="stat-chip">
+                <strong id="statActionsCount">0</strong>
+                <span>Execuções hoje</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2>Ferramentas disponíveis</h2>
+            <span class="muted">Clique para abrir qualquer módulo</span>
+          </div>
+
+          <div class="tool-grid" id="dashboardToolGrid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="panel activity-panel">
+            <div class="panel-header">
+              <h3>Atividade Recente</h3>
+              <button class="btn btn-ghost btn-sm" id="clearActivityBtn">Limpar</button>
+            </div>
+            <ul class="activity-list" id="activityList">
+              <li class="empty-state">Nenhuma operação executada nesta sessão ainda.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- VIEW: CALCULATOR -->
+        <section class="view" id="view-calculator">
+          <div class="view-header">
+            <div>
+              <h1>Calculadora Científica</h1>
+              <p class="muted">Evolução de <code>Calculadora Simples.py</code> — expressões seguras, funções trigonométricas e histórico.</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel calc-panel">
+              <div class="calc-display">
+                <div class="calc-expr" id="calcExprPreview">&nbsp;</div>
+                <input type="text" class="calc-input mono" id="calcInput" placeholder="0" autocomplete="off" />
+              </div>
+
+              <div class="calc-sci-row">
+                <button class="calc-key fn" data-insert="sin(">sin</button>
+                <button class="calc-key fn" data-insert="cos(">cos</button>
+                <button class="calc-key fn" data-insert="tan(">tan</button>
+                <button class="calc-key fn" data-insert="sqrt(">√</button>
+                <button class="calc-key fn" data-insert="log(">log</button>
+                <button class="calc-key fn" data-insert="ln(">ln</button>
+                <button class="calc-key fn" data-insert="fact(">n!</button>
+                <button class="calc-key fn" data-insert="pi">π</button>
+              </div>
+
+              <div class="calc-grid">
+                <button class="calc-key danger" data-action="clear">C</button>
+                <button class="calc-key op" data-insert="(">(</button>
+                <button class="calc-key op" data-insert=")">)</button>
+                <button class="calc-key op" data-action="backspace">⌫</button>
+
+                <button class="calc-key" data-insert="7">7</button>
+                <button class="calc-key" data-insert="8">8</button>
+                <button class="calc-key" data-insert="9">9</button>
+                <button class="calc-key op" data-insert="÷">÷</button>
+
+                <button class="calc-key" data-insert="4">4</button>
+                <button class="calc-key" data-insert="5">5</button>
+                <button class="calc-key" data-insert="6">6</button>
+                <button class="calc-key op" data-insert="×">×</button>
+
+                <button class="calc-key" data-insert="1">1</button>
+                <button class="calc-key" data-insert="2">2</button>
+                <button class="calc-key" data-insert="3">3</button>
+                <button class="calc-key op" data-insert="-">−</button>
+
+                <button class="calc-key" data-insert="0">0</button>
+                <button class="calc-key" data-insert=".">.</button>
+                <button class="calc-key op" data-insert="^">xʸ</button>
+                <button class="calc-key op" data-insert="+">+</button>
+
+                <button class="calc-key equal span-4" data-action="eval">= Calcular</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Histórico</h3>
+                <button class="btn btn-ghost btn-sm" id="clearCalcHistory">Limpar</button>
+              </div>
+              <ul class="history-list" id="calcHistoryList">
+                <li class="empty-state">Os resultados aparecerão aqui. Clique em um item para reutilizar.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: POLYNOMIAL & COMPLEX -->
+        <section class="view" id="view-polynomial">
+          <div class="view-header">
+            <div>
+              <h1>Polinômios &amp; Números Complexos</h1>
+              <p class="muted">Evolução de <code>equação-polinomial.py</code> — resolva equações quadráticas com raízes complexas, gráfico e álgebra complexa.</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Equação do 2º Grau: ax² + bx + c = 0</h3>
+                <button class="btn btn-ghost btn-sm" id="polyPresetOriginal">Exemplo Original: (x+1)² + 9 = 0</button>
+              </div>
+              <div class="coeff-row">
+                <label class="field">
+                  <span>a (x²)</span>
+                  <input type="number" step="any" id="polyA" value="1" />
+                </label>
+                <label class="field">
+                  <span>b (x)</span>
+                  <input type="number" step="any" id="polyB" value="2" />
+                </label>
+                <label class="field">
+                  <span>c (constante)</span>
+                  <input type="number" step="any" id="polyC" value="10" />
+                </label>
+              </div>
+              <button class="btn btn-primary full-width" id="solvePolyBtn">Resolver Equação</button>
+
+              <div class="result-box" id="polyResultBox">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Visualização Gráfica</h3>
+                <span class="muted" id="polyPlotLabel">Parábola / Plano Complexo</span>
+              </div>
+              <div class="svg-plot-wrap" id="polyPlotWrap">
+                <!-- SVG rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="panel mt-lg">
+            <div class="panel-header">
+              <h3>Calculadora de Números Complexos (z₁ e z₂)</h3>
+              <span class="muted">z = a + bi</span>
+            </div>
+            <div class="complex-inputs">
+              <div class="complex-group">
+                <span class="badge">z₁</span>
+                <input type="number" step="any" id="z1Real" value="4" aria-label="Parte real de z1" />
+                <span>+</span>
+                <input type="number" step="any" id="z1Imag" value="3" aria-label="Parte imaginária de z1" />
+                <span>i</span>
+              </div>
+              <div class="complex-group">
+                <span class="badge">z₂</span>
+                <input type="number" step="any" id="z2Real" value="1" aria-label="Parte real de z2" />
+                <span>+</span>
+                <input type="number" step="any" id="z2Imag" value="-2" aria-label="Parte imaginária de z2" />
+                <span>i</span>
+              </div>
+              <button class="btn btn-primary" id="calcComplexBtn">Calcular Operações</button>
+            </div>
+            <div class="complex-results-grid" id="complexResultsGrid">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: PASSWORD -->
+        <section class="view" id="view-password">
+          <div class="view-header">
+            <div>
+              <h1>Gerador de Senhas Seguras</h1>
+              <p class="muted">Evolução de <code>Gerar-senha.py</code> — geração criptograficamente segura, frase-senha e medidor de entropia.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="tabs">
+              <button class="tab active" data-pwd-tab="standard">Senha Aleatória</button>
+              <button class="tab" data-pwd-tab="passphrase">Frase-Senha Memorável</button>
+            </div>
+
+            <div class="password-hero">
+              <div class="password-output mono" id="passwordOutput">Clique em gerar</div>
+              <div class="password-actions">
+                <button class="btn btn-secondary" id="copyPasswordBtn">Copiar</button>
+                <button class="btn btn-primary" id="generatePasswordBtn">Gerar Nova</button>
+              </div>
+            </div>
+
+            <div class="strength-bar-wrap">
+              <div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div>
+              <div class="strength-meta">
+                <span id="strengthLabel">—</span>
+                <span class="mono muted" id="strengthEntropy">0 bits</span>
+              </div>
+            </div>
+
+            <div id="pwdStandardControls" class="controls-grid">
+              <label class="field span-2">
+                <span>Tamanho: <strong id="pwdLengthVal">16</strong> caracteres</span>
+                <input type="range" id="pwdLength" min="6" max="64" value="16" />
+              </label>
+              <label class="toggle"><input type="checkbox" id="pwdUpper" checked /><span>Maiúsculas (A–Z)</span></label>
+              <label class="toggle"><input type="checkbox" id="pwdLower" checked /><span>Minúsculas (a–z)</span></label>
+              <label class="toggle"><input type="checkbox" id="pwdDigits" checked /><span>Números (0–9)</span></label>
+              <label class="toggle"><input type="checkbox" id="pwdSymbols" checked /><span>Símbolos (!@#$...)</span></label>
+              <label class="toggle"><input type="checkbox" id="pwdNoAmbiguous" /><span>Excluir ambíguos (0O1lI)</span></label>
+              <label class="field">
+                <span>Quantidade em lote</span>
+                <input type="number" id="pwdBatchCount" min="1" max="10" value="1" />
+              </label>
+            </div>
+
+            <div id="pwdPhraseControls" class="controls-grid hidden">
+              <label class="field">
+                <span>Palavras: <strong id="phraseWordsVal">4</strong></span>
+                <input type="range" id="phraseWords" min="3" max="8" value="4" />
+              </label>
+              <label class="field">
+                <span>Separador</span>
+                <select id="phraseSep">
+                  <option value="-">Hífen (-)</option>
+                  <option value="_">Underline (_)</option>
+                  <option value=".">Ponto (.)</option>
+                  <option value=" ">Espaço</option>
+                </select>
+              </label>
+              <label class="toggle"><input type="checkbox" id="phraseNum" checked /><span>Incluir número no final</span></label>
+            </div>
+
+            <div id="pwdBatchList" class="batch-list hidden"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: COLORS -->
+        <section class="view" id="view-colors">
+          <div class="view-header">
+            <div>
+              <h1>Gerador de Paletas &amp; Cores</h1>
+              <p class="muted">Evolução de <code>cor aleatoria.py</code> — harmonias cromáticas, contraste WCAG, bloqueio e exportação CSS.</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-secondary" id="copyCssVarsBtn">Copiar CSS</button>
+              <button class="btn btn-primary" id="generatePaletteBtn">Gerar Paleta</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="toolbar-row">
+              <label class="field inline-field">
+                <span>Harmonia</span>
+                <select id="paletteMode">
+                  <option value="analogous">Análoga</option>
+                  <option value="monochromatic">Monocromática</option>
+                  <option value="complementary">Complementar</option>
+                  <option value="triadic">Triádica</option>
+                  <option value="random">Aleatória</option>
+                </select>
+              </label>
+              <label class="field inline-field">
+                <span>Cor Base (opcional)</span>
+                <div class="color-picker-wrap">
+                  <input type="color" id="paletteBaseColor" value="#6366f1" />
+                  <label class="toggle small-toggle"><input type="checkbox" id="useBaseColor" /><span>Usar base</span></label>
+                </div>
+              </label>
+              <label class="field inline-field">
+                <span>Qtd. cores</span>
+                <select id="paletteCount">
+                  <option value="4">4</option>
+                  <option value="5" selected>5</option>
+                  <option value="6">6</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="palette-grid" id="paletteGrid">
+              <!-- Swatches rendered by JS -->
+            </div>
+
+            <pre class="code-box mono" id="paletteCssPreview"></pre>
+          </div>
+        </section>
+
+        <!-- VIEW: RANDOM NUMBERS -->
+        <section class="view" id="view-random">
+          <div class="view-header">
+            <div>
+              <h1>Gerador de Números Aleatórios</h1>
+              <p class="muted">Evolução de <code>gerar-1-100.py</code> — intervalo customizado, presets de sorteio e estatísticas.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="presets-row">
+              <span class="muted">Presets rápidos:</span>
+              <button class="chip-btn" data-rng-preset="1,100,1,false">Clássico 1–100</button>
+              <button class="chip-btn" data-rng-preset="1,6,1,false">Dado D6</button>
+              <button class="chip-btn" data-rng-preset="1,20,1,false">Dado D20</button>
+              <button class="chip-btn" data-rng-preset="1,60,6,true">Mega-Sena (6/60)</button>
+              <button class="chip-btn" data-rng-preset="1,25,15,true">Lotofácil (15/25)</button>
+            </div>
+
+            <div class="controls-grid mt-md">
+              <label class="field">
+                <span>Mínimo</span>
+                <input type="number" id="rngMin" value="1" />
+              </label>
+              <label class="field">
+                <span>Máximo</span>
+                <input type="number" id="rngMax" value="100" />
+              </label>
+              <label class="field">
+                <span>Quantidade</span>
+                <input type="number" id="rngQty" value="1" min="1" max="100" />
+              </label>
+              <div class="field checkbox-stack">
+                <label class="toggle"><input type="checkbox" id="rngUnique" /><span>Sem repetição</span></label>
+                <label class="toggle"><input type="checkbox" id="rngSort" /><span>Ordenar crescente</span></label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary mt-md" id="generateRngBtn">Sortear Números</button>
+
+            <div class="rng-stage" id="rngStage">
+              <div class="rng-balls" id="rngBalls"></div>
+              <div class="rng-stats" id="rngStats"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: SHUFFLER -->
+        <section class="view" id="view-shuffler">
+          <div class="view-header">
+            <div>
+              <h1>Embaralhador &amp; Divisor de Equipes</h1>
+              <p class="muted">Evolução de <code>Embaralhar aleatorio.py</code> — embaralhe listas, sorteie vencedores ou monte times equilibrados.</p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Itens da Lista</h3>
+                <div class="btn-group">
+                  <button class="chip-btn" data-list-preset="frutas">Frutas</button>
+                  <button class="chip-btn" data-list-preset="nomes">Nomes</button>
+                </div>
+              </div>
+              <textarea id="shufflerInput" rows="8" placeholder="Digite um item por linha ou separados por vírgula...">Maçã
+Banana
+Cereja
+Tâmara
+Figo</textarea>
+              <div class="toolbar-row mt-md">
+                <button class="btn btn-primary" id="btnShuffle">Embaralhar Tudo</button>
+                <div class="inline-action">
+                  <input type="number" id="pickCount" value="1" min="1" max="50" class="small-num" aria-label="Quantidade para sortear" />
+                  <button class="btn btn-secondary" id="btnPick">Sortear</button>
+                </div>
+                <div class="inline-action">
+                  <input type="number" id="teamCount" value="2" min="2" max="20" class="small-num" aria-label="Número de equipes" />
+                  <button class="btn btn-secondary" id="btnTeams">Montar Equipes</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3 id="shufflerResultTitle">Resultado</h3>
+                <button class="btn btn-ghost btn-sm" id="copyShufflerBtn">Copiar</button>
+              </div>
+              <div id="shufflerOutput" class="shuffler-output">
+                <p class="empty-state">Escolha uma ação ao lado para visualizar o resultado.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: UNIT CONVERTER -->
+        <section class="view" id="view-converter">
+          <div class="view-header">
+            <div>
+              <h1>Conversor de Unidades</h1>
+              <p class="muted">Conversão instantânea de comprimento, massa, temperatura, dados e tempo.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="tabs" id="converterTabs">
+              <button class="tab active" data-cat="length">Comprimento</button>
+              <button class="tab" data-cat="mass">Massa</button>
+              <button class="tab" data-cat="temperature">Temperatura</button>
+              <button class="tab" data-cat="data">Armazenamento</button>
+              <button class="tab" data-cat="time">Tempo</button>
+            </div>
+
+            <div class="converter-grid">
+              <div class="converter-box">
+                <label class="field">
+                  <span>Valor de entrada</span>
+                  <input type="number" step="any" id="convInput" value="1" class="big-num mono" />
+                </label>
+                <label class="field">
+                  <span>De</span>
+                  <select id="convFrom"></select>
+                </label>
+              </div>
+
+              <button class="swap-btn" id="convSwapBtn" title="Inverter unidades" aria-label="Inverter unidades">⇄</button>
+
+              <div class="converter-box">
+                <label class="field">
+                  <span>Resultado</span>
+                  <input type="text" id="convOutput" readonly class="big-num mono result-input" />
+                </label>
+                <label class="field">
+                  <span>Para</span>
+                  <select id="convTo"></select>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: TEXT TOOLS -->
+        <section class="view" id="view-text">
+          <div class="view-header">
+            <div>
+              <h1>Analisador &amp; Transformador de Texto</h1>
+              <p class="muted">Métricas em tempo real, conversão de formato, slugify e codificação Base64.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="metrics-strip" id="textMetrics">
+              <div class="metric-card"><strong id="mWords">0</strong><span>Palavras</span></div>
+              <div class="metric-card"><strong id="mChars">0</strong><span>Caracteres</span></div>
+              <div class="metric-card"><strong id="mNoSpace">0</strong><span>Sem espaços</span></div>
+              <div class="metric-card"><strong id="mLines">0</strong><span>Linhas</span></div>
+              <div class="metric-card"><strong id="mRead">0s</strong><span>Leitura est.</span></div>
+            </div>
+
+            <textarea id="textToolInput" rows="7" placeholder="Cole ou digite seu texto aqui para analisar ou transformar..."></textarea>
+
+            <div class="transform-bar">
+              <button class="chip-btn" data-text-action="upper">MAIÚSCULAS</button>
+              <button class="chip-btn" data-text-action="lower">minúsculas</button>
+              <button class="chip-btn" data-text-action="title">Título</button>
+              <button class="chip-btn" data-text-action="camel">camelCase</button>
+              <button class="chip-btn" data-text-action="snake">snake_case</button>
+              <button class="chip-btn" data-text-action="slug">slug-url</button>
+              <button class="chip-btn" data-text-action="reverse">Inverter</button>
+              <button class="chip-btn" data-text-action="base64_encode">Base64 Encode</button>
+              <button class="chip-btn" data-text-action="base64_decode">Base64 Decode</button>
+              <button class="btn btn-secondary btn-sm" id="copyTextToolBtn">Copiar</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
